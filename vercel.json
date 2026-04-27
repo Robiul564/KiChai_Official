@@ -1,22 +1,22 @@
 {
   "version": 2,
-  "builds": [
-    {
-      "src": "**/*.php",
-      "use": "vercel-php@0.7.3"
+  "functions": {
+    "api/index.php": {
+      "runtime": "vercel-php@0.7.3",
+      "includeFiles": "**/*.php"
     }
-  ],
+  },
   "routes": [
-    {
-      "src": "/",
-      "dest": "/index.php"
-    },
     {
       "handle": "filesystem"
     },
     {
-      "src": "/(.*)",
-      "dest": "/$1"
+      "src": "/(.*\\.php)$",
+      "dest": "/api/index.php?path=$1"
+    },
+    {
+      "src": "/",
+      "dest": "/api/index.php?path=index.php"
     }
   ]
 }
